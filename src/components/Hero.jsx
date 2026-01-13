@@ -18,7 +18,11 @@ const Hero = () => {
           </button>
         </div>
       </div>
-      <img src="/sneaker.jpg" alt="" className="h-full w-full" />
+      <img
+        src="/sneaker.jpg"
+        alt="Chaussures rouges"
+        className="h-full w-full"
+      />
     </section>
   );
 };
