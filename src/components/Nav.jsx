@@ -2,33 +2,70 @@ const Nav = () => {
   const elements = [
     { label: "Accueil", link: "#" },
     { label: "Boutique", link: "#" },
-    { label: "A propos", link: "#" },
+    { label: "À propos", link: "#" },
     { label: "Contact", link: "#" },
   ];
 
   return (
-    <nav className="sticky top-0 z-50 py-4 px-6 md:px-20 flex justify-between items-center bg-[#0e0e0e]">
+    <nav
+      className="
+        sticky top-0 z-50
+        px-6 md:px-20 py-4
+        flex items-center justify-between
+        bg-black/30 backdrop-blur-md
+        border-b border-white/10
+        text-white
+      "
+    >
+      {/* LOGO */}
       <a href="/" aria-label="Retour à l'accueil">
-        <img src="/vite.svg" alt="Logo du site"></img>
+        <p className="bg-clip-text text-transparent bg-gradient-to-r from-[#942036] via-red-300 to-white font-black text-2xl">
+          Sneaker3D
+        </p>
       </a>
 
-      <ul className="hidden md:flex justify-center items-center gap-14 text-sm font-semibold text-red-700">
+      {/* LINKS */}
+      <ul className="hidden md:flex gap-12 text-sm font-medium">
         {elements.map(({ label, link }) => (
-          <li key={label} className="hover:scale-105">
-            <a href={link}>{label}</a>
+          <li key={label} className="relative group">
+            <a
+              href={link}
+              className="text-white/80 hover:text-white transition"
+            >
+              {label}
+            </a>
+
+            {/* underline */}
+            <span
+              className="
+                absolute left-0 -bottom-1
+                h-[2px] w-0 bg-[#942036]
+                transition-all duration-300
+                group-hover:w-full
+              "
+            />
           </li>
         ))}
       </ul>
 
-      <button className="md:hidden">☰</button>
+      {/* ACTIONS */}
+      <div className="flex items-center gap-5">
+        <button
+          aria-label="Rechercher"
+          className="opacity-80 hover:opacity-100 transition"
+        >
+          <img src="/search.svg" alt="" className="w-5 h-5 " />
+        </button>
 
-      <div className="flex gap-4">
-        <button aria-label="Rechercher" className="hover:scale-110 transition">
-          <img src="/search.svg" alt="Rechercher" className="w-6 h-6" />
+        <button
+          aria-label="Panier"
+          className="opacity-80 hover:opacity-100 transition"
+        >
+          <img src="/cart.svg" alt="" className="w-5 h-5" />
         </button>
-        <button aria-label="Panier" className="hover:scale-110 transition">
-          <img src="/cart.svg" alt="Panier" className="w-6 h-6" />
-        </button>
+
+        {/* Burger */}
+        <button className="md:hidden text-xl">☰</button>
       </div>
     </nav>
   );

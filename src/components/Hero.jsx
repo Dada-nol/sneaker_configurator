@@ -1,28 +1,65 @@
+import Sneaker from "./three/Sneaker";
+
 const Hero = () => {
   return (
-    <section className="relative w-full h-[90vh]">
-      <div className="absolute inset-0 bg-black/30 z-0"></div>
+    <section
+      className="
+        relative w-full h-[100vh]
+        flex flex-col md:flex-row items-center justify-between
+        px-8 md:px-20
+        bg-[radial-gradient(circle_at_30%_30%,#2a2a2a,#0f0f0f)]
+        text-white
+        overflow-hidden
+      "
+    >
+      {/* GRAIN / NOISE (optionnel mais très pro) */}
+      <div className="pointer-events-none absolute inset-0 opacity-[0.04] bg-[url('/noise.png')]" />
 
-      <div className="absolute top-1/4 right-1/2 translate-x-1/2 md:right-1/8 md:translate-x-0 flex flex-col justify-center items-center gap-10">
-        <h1 className="font-black text-5xl md:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-gray-400 via-[#942036] to-gray-400 drop-shadow-2xl tracking-tight">
-          Créer <br></br> votre paire <br></br>de sneakers
-          <br></br>
-          unique
+      {/* TEXTE */}
+      <div className="relative z-10 max-w-xl space-y-6">
+        <h1 className="font-black leading-tight tracking-tight text-5xl md:text-7xl">
+          Crée ta sneaker.
+          <br />
+          <span className="text-[#942036]">En 3D.</span>
+          <br />
+          En temps réel.
         </h1>
-        <div className="flex flex-col md:flex-row gap-5">
-          <button className="border-2 border-gray-400 px-4 py-2 bg-[#942036] rounded-xl text-white hover:bg-white hover:text-[#942036] transition-all duration-500 ease-in">
-            Voir les produits
+
+        <p className="text-gray-400 text-lg max-w-md">
+          Une expérience immersive de personnalisation produit, directement dans
+          le navigateur.
+        </p>
+
+        <div className="w-full flex justify-center items-center gap-4 pt-4">
+          <button
+            className="
+              px-6 py-3 rounded-full
+              bg-gradient-to-r from-[#942036] to-[#b02a44]
+              text-white font-medium
+              hover:scale-105 transition-transform
+            "
+          >
+            Découvrir
           </button>
-          <button className="border-2 border-gray-400 px-4 py-2 bg-[#942036] rounded-xl text-white hover:bg-white hover:text-[#942036] transition-all duration-500 ease-in">
-            Nous contacter
+
+          <button
+            className="
+              px-6 py-3 rounded-full
+              border border-white/20
+              text-white/80
+              hover:bg-white hover:text-black
+              transition-all
+            "
+          >
+            Contact
           </button>
         </div>
       </div>
-      <img
-        src="/sneaker.jpg"
-        alt="Chaussures rouges"
-        className="h-full w-full"
-      />
+
+      {/* 3D */}
+      <div className="relative z-10 w-full md:w-1/2 h-[400px] md:h-[600px]">
+        <Sneaker />
+      </div>
     </section>
   );
 };
