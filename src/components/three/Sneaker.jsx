@@ -18,7 +18,6 @@ const SneakerModel = () => {
         scale={0.6}
         position={[0, 20, 0]}
         rotation={[-Math.PI, Math.PI / 2, 0]}
-        castShadow
       >
         <Model />
       </group>
@@ -28,37 +27,12 @@ const SneakerModel = () => {
 
 const Sneaker = () => {
   return (
-    <Canvas
-      shadows
-      dpr={[1, 1.5]}
-      camera={{ position: [0, 0, 150], fov: 75 }}
-      className="w-full h-full bg-transparent"
-    >
-      {/* Lumière studio */}
+    <Canvas camera={{ position: [0, 0, 150], fov: 75 }} className="w-full">
       <ambientLight intensity={0.3} />
-
-      <directionalLight
-        position={[3, 6, 3]}
-        intensity={2}
-        castShadow
-        shadow-mapSize-width={2048}
-        shadow-mapSize-height={2048}
-      />
-
+      <directionalLight position={[3, 6, 3]} intensity={2} />
       <directionalLight position={[-4, 2, -4]} intensity={0.6} />
 
-      {/* Modèle */}
       <SneakerModel />
-
-      {/* Sol (ombre) */}
-      <mesh
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, -0.6, 0]}
-        receiveShadow
-      >
-        <planeGeometry args={[10, 10]} />
-        <shadowMaterial opacity={0.35} />
-      </mesh>
     </Canvas>
   );
 };
