@@ -12,11 +12,11 @@ const Hero = () => {
         overflow-hidden
       "
     >
-      {/* GRAIN / NOISE (optionnel mais très pro) */}
+      {/* GRAIN / NOISE */}
       <div className="pointer-events-none absolute inset-0 opacity-[0.04] bg-[url('/noise.png')]" />
 
       {/* TEXTE */}
-      <div className="relative z-10 max-w-xl space-y-6">
+      <div className="relative z-10 lg:min-w-xl space-y-6">
         <h1 className="font-black leading-tight tracking-tight text-5xl md:text-7xl">
           Crée ta sneaker.
           <br />
@@ -57,7 +57,7 @@ const Hero = () => {
       </div>
 
       {/* 3D */}
-      <div className="relative z-10 w-full md:w-1/2 h-[400px] md:h-[600px]">
+      <div className="relative z-10 w-full h-[400px] md:h-[600px]">
         <Sneaker />
       </div>
     </section>
